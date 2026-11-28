@@ -12,6 +12,7 @@ import { DatePicker } from '@/shared/ui/DatePicker/DatePicker'
 import { Input } from '@/shared/ui/Inputs/Input'
 import { Icon } from '@/shared/ui/Icon/Icon'
 import { AlertModal } from '@/shared/ui/AlertModal/AlertModal'
+import { PaymentSettings } from '@/features/payment/ui/PaymentSettings'
 
 import { ProfileFormData, profileSchema } from './model/schema'
 import { useGetMyProfileQuery, useUpdateMyProfileMutation } from './api/profileApi'
@@ -69,6 +70,12 @@ export default function ProfileSettingsPage() {
             aboutMe: '',
         },
     })
+
+    useEffect(() => {
+        if (sessionStorage.getItem('pendingStripeCheckoutId')) {
+            setActiveTab('account')
+        }
+    }, [])
 
     useEffect(() => {
         if (profileData) {
@@ -228,7 +235,7 @@ export default function ProfileSettingsPage() {
                 )}
 
                 {activeTab === 'devices' && <div>Devices settings</div>}
-                {activeTab === 'account' && <div>Account management</div>}
+                {activeTab === 'account' && <PaymentSettings />}
                 {activeTab === 'payments' && <div>My payments</div>}
             </div>
 

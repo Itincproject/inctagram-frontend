@@ -1,0 +1,252 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    color: var(--light-100, #fff);
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.subscriptionSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.subscriptionDetails {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid #333;
+    background: #171717;
+}
+
+.subscriptionPeriodRow {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 24px;
+}
+
+.subscriptionPlanName {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.subscriptionDateSummary {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.subscriptionDetail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.subscriptionLabel {
+    color: #ababab;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.subscriptionValue {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+}
+
+.title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+}
+
+.radioGroup,
+.options,
+.paymentMethods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #333;
+    background: #171717;
+    padding: 16px 24px;
+}
+
+.radioLabel,
+.renewal,
+.agreement,
+.paymentMethod {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 24px;
+    cursor: pointer;
+}
+
+.radioLabel input,
+.paymentMethod input,
+.option input {
+    appearance: none;
+    position: relative;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    margin: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #171717;
+    cursor: pointer;
+}
+
+.radioLabel input:checked::after,
+.paymentMethod input:checked::after,
+.option input:checked::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.renewal input,
+.agreement input {
+    accent-color: #397df6;
+}
+
+.renewal input {
+    appearance: none;
+    display: grid;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    place-content: center;
+    border: 1px solid #fff;
+    border-radius: 2px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.renewal input:checked::after {
+    content: '✓';
+    color: #171717;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.optionContent {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+.optionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.optionTitle {
+    font-weight: 400;
+}
+
+.optionPrice {
+    font-weight: 600;
+}
+
+.optionDescription,
+.summaryText {
+    color: #ababab;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.paymentMethods {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 54px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+}
+
+.paymentMethod {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 64px;
+    padding: 0;
+    border: 1px solid #333;
+    border-radius: 2px;
+    background: #171717;
+    cursor: pointer;
+}
+
+.paymentIcon {
+    display: block;
+    width: 70px;
+}
+
+.paypalIcon {
+    width: 70.12px;
+    height: 47.67px;
+}
+
+.stripeIcon {
+    width: 69.94px;
+    height: 29.03px;
+}
+
+.paymentMethodSelected {
+    border-color: #333;
+}
+
+.or {
+    font-size: 16px;
+    line-height: 24px;
+    color: #fff;
+}
+
+@media (max-width: 640px) {
+    .subscriptionDetails {
+        align-items: stretch;
+    }
+
+    .subscriptionDateSummary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .paymentMethods {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .optionHeader {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+    }
+}
