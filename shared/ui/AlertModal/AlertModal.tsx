@@ -9,12 +9,12 @@ type Props = {
     email?: string
     onClose?: () => void
     onConfirm?: () => void
-    isOneBtn?: boolean  
-    width?: string | number;  
-    height?: string | number; 
+    isOneBtn?: boolean
+    width?: string | number
+    height?: string | number
 }
 
-export const AlertModal = ({ open, title, text, email, onClose, onConfirm, width, height, isOneBtn }: Props) => {
+export const AlertModal = ({ open, title, text, email, onClose, onConfirm, width = 430, height, isOneBtn }: Props) => {
     return (
         <>
             {open && (
@@ -30,17 +30,19 @@ export const AlertModal = ({ open, title, text, email, onClose, onConfirm, width
 
                         <div className={styles.body}>
                             <p className={styles.text}>
-                                {text+' '}
+                                {text + ' '}
                                 {email}
                             </p>
 
                             <div className={styles.actions}>
-                                {isOneBtn ?
+                                {isOneBtn ? (
                                     <Button title="OK" variant="primary" onClick={onClose} />
-                                : <div className={styles.wrapperBtns}>
-                                    <Button title="YES" variant="outline" onClick={onConfirm} />
-                                    <Button title="NO" variant="primary" onClick={onClose} />
-                                </div>}
+                                ) : (
+                                    <div className={styles.wrapperBtns}>
+                                        <Button title="YES" variant="outline" onClick={onConfirm} />
+                                        <Button title="NO" variant="primary" onClick={onClose} />
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>
