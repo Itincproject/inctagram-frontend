@@ -1,3 +1,5 @@
+'use client'
+
 import { useGetMeQuery } from '@/features/auth/api/authApi'
 import Link from 'next/link'
 import s from './ProfileActions.module.css'

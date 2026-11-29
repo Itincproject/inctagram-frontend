@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import s from './ProfileHeader.module.css'
+import s from './ProfileInfo.module.css'
 import { User } from '@/shared/model/types/userApi.types'
 
 import defaultAvatar from '@/public/default-avatar.png'

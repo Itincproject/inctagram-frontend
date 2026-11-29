@@ -1,5 +1,7 @@
 .userProfile {
+    position: relative;
     display: flex;
+    flex-direction: column;
     gap: 32px;
     align-items: flex-start;
 }
@@ -8,4 +10,6 @@
     position: absolute;
     top: 0px;
     right: 0px;
+    display: flex;
+    gap: 12px;
 }
