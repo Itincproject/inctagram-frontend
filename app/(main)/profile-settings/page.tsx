@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import Link from 'next/link'
+import Image from 'next/image'
 
 import { Tabs } from '@/shared/ui/Tabs/Tabs'
 import { TextArea } from '@/shared/ui/TextArea/TextArea'
@@ -115,16 +116,26 @@ export default function ProfileSettingsPage() {
                         <div className={styles.mainBlock}>
                             <div className={styles.avatarColumn}>
                                 <div className={styles.avatarPlaceholder}>
-                                    <Icon name="image-outline" size={48} />
+                                    {profileData && profileData.avatarUrl ? (
+                                        <>
+                                            <Image
+                                                src={profileData.avatarUrl}
+                                                alt={`Avatar of ${profileData.username}`}
+                                                className={styles.avatarImage}
+                                            />
+                                            <button
+                                                onClick={() => {
+                                                    setIsDeleteConfirmOpen(true)
+                                                }}
+                                                className={styles.deleteBtn}
+                                            >
+                                                <Icon name="close-outline" size={10} />
+                                            </button>
+                                        </>
+                                    ) : (
+                                        <Icon name="image-outline" size={48} />
+                                    )}
                                 </div>
-                                <button
-                                    onClick={() => {
-                                        setIsDeleteConfirmOpen(true)
-                                    }}
-                                    className={styles.deleteBtn}
-                                >
-                                    <Icon name="close-outline" size={10} />
-                                </button>
 
                                 <AlertModal
                                     open={isDeleteConfirmOpen}
