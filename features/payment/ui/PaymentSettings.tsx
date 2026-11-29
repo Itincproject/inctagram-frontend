@@ -135,7 +135,6 @@ export const PaymentSettings = () => {
         const startedAt = Number(sessionStorage.getItem('pendingStripeCheckoutStartedAt'))
         const remainingMs = Math.max(0, 120_000 - (Date.now() - startedAt))
         const timeoutId = window.setTimeout(() => {
-            setPaymentOutcome('error')
             sessionStorage.removeItem('pendingStripeCheckoutId')
             sessionStorage.removeItem('pendingStripeCheckoutStartedAt')
             setPendingCheckoutId('')
