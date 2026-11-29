@@ -18,12 +18,12 @@ export const ProfileActions = ({ profileId, className }: ProfileActionsType) => 
     return (
         <>
             {isOwner && (
-                <Link href="/profile-settings" className={s.profileSettingsLink}>
+                <Link href="/profile-settings" className={`${s.profileSettingsLink} ${className ?? ''}`}>
                     Profile Settings
                 </Link>
             )}
             {!isOwner && (
-                <div className={className ? className : ''}>
+                <div className={className ?? ''}>
                     <Button title="Follow" variant="primary" />
                     <Button title="Send Message" variant="secondary" />
                 </div>
