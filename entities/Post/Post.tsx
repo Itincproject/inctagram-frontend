@@ -6,6 +6,7 @@ import s from './Post.module.css'
 import { PostCard } from '@/shared/ui/PostCard'
 import avatar from '@/public/vercel.svg'
 import { PostType } from '@/widgets/PostList'
+import Link from 'next/link'
 
 type Props = {
     post: PostType
@@ -61,7 +62,9 @@ export const Post = ({ post }: Props) => {
             <PostCard postPhoto={post.images} isCollapsed={!isCollapsed} />
             <div className={s.userContainer}>
                 <UserAvatar photo={avatar} name={post.author.id} size={36} />
-                <span className={s.userName}>{post.author.username}</span>
+                <Link href={`/profile/${post.author.id}`}>
+                    <span className={s.userName}>{post.author.username}</span>
+                </Link>
             </div>
             <time className={s.time}>{post.publishTime}</time>
             <div className={s.descContainer}>
