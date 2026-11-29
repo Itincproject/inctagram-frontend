@@ -41,6 +41,12 @@
     align-items: center;
     justify-content: center;
     color: white;
+    overflow: hidden;
+}
+.avatarImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .inputsColumn {
@@ -91,15 +97,3 @@
     right: 16px;
     box-shadow: 0 0 0 4px var(--dark-900);
 }
-/* .deleteBtn svg {
-    position: relative;
-    z-index: 1;
-}
-.deleteBtn::before {
-    content: '';
-    border-radius: 50%;
-    background-color: var(--dark-900);
-    position: absolute;
-    inset: -4px;
-    z-index: 0;
-} */
