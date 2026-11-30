@@ -10,9 +10,10 @@ import Link from 'next/link'
 
 type Props = {
     post: PostType
+    onPostClickAction: (postId: number) => void
 }
 
-export const Post = ({ post }: Props) => {
+export const Post = ({ post,onPostClickAction }: Props) => {
     const [isCollapsed, setIsCollapsed] = useState(true)
     const [isOverflowing, setIsOverFlowing] = useState(false)
     const [shortDescription, setShortDescription] = useState(post.description)
@@ -59,7 +60,9 @@ export const Post = ({ post }: Props) => {
 
     return (
         <div className={s.container}>
-            <PostCard postPhoto={post.images} isCollapsed={!isCollapsed} />
+            <div onClick={() => onPostClickAction(post.id)}>
+                <PostCard postPhoto={post.images} isCollapsed={!isCollapsed} />
+            </div>
             <div className={s.userContainer}>
                 <UserAvatar photo={avatar} name={post.author.id} size={36} />
                 <Link href={`/profile/${post.author.id}`}>

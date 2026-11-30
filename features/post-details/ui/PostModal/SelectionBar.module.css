@@ -1,0 +1,19 @@
+.list {
+    display: flex;
+    gap: 12px;
+    list-style: none;
+    padding: 8px;
+    background-color:  rgb(0 0 0 / 40%);
+    border-radius: 2px;
+}
+
+.listElement {
+    width: 8px;
+    height: 8px;
+    background-color: #cedded;
+    border-radius: 50%;
+}
+
+.selected {
+    background-color: #397DF6;
+}
