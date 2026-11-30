@@ -7,6 +7,7 @@ import { ProfileInfo } from '@/pages/profile/ui/ProfileInfo/ProfileInfo'
 import { ProfileActions } from '@/pages/profile/ui/ProfileActions/ProfileActions'
 import { getUserById } from './api/getUserById'
 import { User } from '@/shared/model/types/userApi.types'
+import { notFound } from 'next/navigation'
 
 type ProfilePageProps = {
     params: Promise<{ userId: string }>
@@ -26,12 +27,15 @@ const ProfilePage = async ({ params }: ProfilePageProps) => {
         userData = result[0].value
     } else {
         const error = result[0].reason
-        if (error instanceof TypeError) {
+
+        if (error instanceof Error && error.message === 'HTTP error: 404') {
+            notFound()
+        } else if (error instanceof TypeError) {
             userErrorMessage = "Couldn't load profile. Check your connection and try again."
-        } else if (error instanceof Error && error.message.includes('Failed to fetch user:')) {
+        } else if (error instanceof Error && error.message.startsWith('HTTP error:')) {
             userErrorMessage = 'Failed to load profile. Please try again later'
         } else {
-            userErrorMessage = 'Something went wrong. Please, try later again.'
+            userErrorMessage = 'Something went wrong. Please, try again later.'
         }
     }
     if (result[1].status === 'fulfilled') {
@@ -53,7 +57,7 @@ const ProfilePage = async ({ params }: ProfilePageProps) => {
             {postData && <ProfilePosts initialData={postData} userId={userId} />}
             {postsErrorMessage && <Alert variant="error" message={postsErrorMessage} />}
             {userErrorMessage && <Alert variant="error" message={userErrorMessage} />}
-            <ProfileActions profileId={userId} className={styles.actions} />
+            {!userErrorMessage && <ProfileActions profileId={userId} className={styles.actions} />}
         </div>
     )
 }
