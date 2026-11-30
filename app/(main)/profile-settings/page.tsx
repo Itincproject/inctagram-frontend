@@ -123,6 +123,7 @@ export default function ProfileSettingsPage() {
                                                 src={profileData.avatarUrl}
                                                 alt={`Avatar of ${profileData.username}`}
                                                 className={styles.avatarImage}
+                                                fill
                                             />
                                             <button
                                                 onClick={() => {

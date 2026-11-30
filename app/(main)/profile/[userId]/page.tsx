@@ -9,13 +9,9 @@ import { Alert } from '@/shared/ui/Alert/Alert'
 import { ProfilePosts } from '@/pages/profile/ui/ProfilePosts/ProfilePosts'
 import { ProfileInfo } from '@/pages/profile/ui/ProfileInfo/ProfileInfo'
 import { ProfileActions } from '@/pages/profile/ui/ProfileActions/ProfileActions'
-
-import type {
-    GetPostsByUserIdResponse,
-    Post,
-} from '@/features/post/api/postApi.types'
-
-import type { User } from '@/shared/model/types/userApi.types'
+import { getUserById } from './api/getUserById'
+import { User } from '@/shared/model/types/userApi.types'
+import { notFound } from 'next/navigation'
 
 type ProfilePageProps = {
     params: Promise<{ userId: string }>
@@ -53,16 +49,14 @@ const ProfilePage = async ({
     } else {
         const error = result[0].reason
 
-        if (error instanceof TypeError) {
-            userErrorMessage =
-                "Couldn't load profile. Check your connection and try again."
-        } else if (
-            error instanceof Error &&
-            error.message.includes('Failed to fetch user:')
-        ) {
+        if (error instanceof Error && error.message === 'HTTP error: 404') {
+            notFound()
+        } else if (error instanceof TypeError) {
+            userErrorMessage = "Couldn't load profile. Check your connection and try again."
+        } else if (error instanceof Error && error.message.startsWith('HTTP error:')) {
             userErrorMessage = 'Failed to load profile. Please try again later'
         } else {
-            userErrorMessage = 'Something went wrong. Please, try later again.'
+            userErrorMessage = 'Something went wrong. Please, try again later.'
         }
     }
 
@@ -96,27 +90,10 @@ const ProfilePage = async ({
     return (
         <div className={styles.userProfile}>
             {userData && <ProfileInfo userProfile={userData} />}
-
-            {postData && (
-                <ProfilePosts
-                    initialData={postData}
-                    userId={userId}
-                    initialPost={initialPost}
-                />
-            )}
-
-            {postsErrorMessage && (
-                <Alert variant="error" message={postsErrorMessage} />
-            )}
-
-            {userErrorMessage && (
-                <Alert variant="error" message={userErrorMessage} />
-            )}
-
-            <ProfileActions
-                profileId={userId}
-                className={styles.actions}
-            />
+            {postData && <ProfilePosts initialData={postData} userId={userId} />}
+            {postsErrorMessage && <Alert variant="error" message={postsErrorMessage} />}
+            {userErrorMessage && <Alert variant="error" message={userErrorMessage} />}
+            {!userErrorMessage && <ProfileActions profileId={userId} className={styles.actions} />}
         </div>
     )
 }
