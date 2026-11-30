@@ -34,6 +34,23 @@ export type BillingSubscription = {
     autoRenewalSyncStatus?: string
 }
 
+export type BillingPayment = {
+    id: string;
+    paidAt: string;
+    planId: string;
+    amountMinor: number;
+    currency: string;
+    provider: string;
+}
+
+export type BillingPaymentsResponse = {
+    items: BillingPayment[];
+    page: number;
+    pageSize: number;
+    totalCount: number;
+    totalPages: number;
+}
+
 export const billingApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
         getBillingPlans: builder.query<BillingPlan[], void>({
@@ -63,6 +80,9 @@ export const billingApi = baseApi.injectEndpoints({
                 body,
             }),
         }),
+        getBillingPayments: builder.query<BillingPaymentsResponse, { page?: number; pageSize?: number }>({
+            query: ({ page = 1, pageSize = 10 } = {}) => `/billing/payments?page=${page}&pageSize=${pageSize}`,
+        }),
     }),
 })
 
@@ -72,4 +92,5 @@ export const {
     useGetBillingCheckoutQuery,
     useUpdateBillingAutoRenewalMutation,
     useCreateBillingCheckoutMutation,
+    useGetBillingPaymentsQuery
 } = billingApi
