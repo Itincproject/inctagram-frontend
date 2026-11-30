@@ -23,6 +23,7 @@ import { useDeleteUserAvatarMutation } from '@/features/profile-photo/api/UserAv
 import { isFetchBaseQueryError } from '@/shared/libs/isFetchBaseQueryError'
 import { getCommonErrorMessage } from '@/shared/libs/getCommonErrorMessage'
 import { Alert } from '@/shared/ui/Alert/Alert'
+import { MyPayments } from '@/features/payment/ui/MyPayments'
 
 const TABS = [
     { value: 'general', title: 'General information' },
@@ -248,7 +249,7 @@ export default function ProfileSettingsPage() {
 
                 {activeTab === 'devices' && <div>Devices settings</div>}
                 {activeTab === 'account' && <PaymentSettings />}
-                {activeTab === 'payments' && <div>My payments</div>}
+                {activeTab === 'payments' && <MyPayments />}
             </div>
 
             <AlertModal
