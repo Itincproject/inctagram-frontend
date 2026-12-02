@@ -14,6 +14,7 @@ export const UserAvatarApi = baseApi.injectEndpoints({
                     body: formData,
                 }
             },
+            invalidatesTags: ['User'],
         }),
         deleteUserAvatar: builder.mutation<void, void>({
             query: () => ({

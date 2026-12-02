@@ -116,26 +116,28 @@ export default function ProfileSettingsPage() {
                     <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
                         <div className={styles.mainBlock}>
                             <div className={styles.avatarColumn}>
-                                <div className={styles.avatarPlaceholder}>
-                                    {profileData && profileData.avatarUrl ? (
-                                        <>
+                                <div className={styles.avatarWrapper}>
+                                    <div className={styles.avatarPlaceholder}>
+                                        {profileData && profileData.avatarUrl ? (
                                             <Image
                                                 src={profileData.avatarUrl}
                                                 alt={`Avatar of ${profileData.username}`}
                                                 className={styles.avatarImage}
                                                 fill
                                             />
-                                            <button
-                                                onClick={() => {
-                                                    setIsDeleteConfirmOpen(true)
-                                                }}
-                                                className={styles.deleteBtn}
-                                            >
-                                                <Icon name="close-outline" size={10} />
-                                            </button>
-                                        </>
-                                    ) : (
-                                        <Icon name="image-outline" size={48} />
+                                        ) : (
+                                            <Icon name="image-outline" size={48} />
+                                        )}
+                                    </div>
+
+                                    {profileData && profileData.avatarUrl && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setIsDeleteConfirmOpen(true)}
+                                            className={styles.deleteBtn}
+                                        >
+                                            <Icon name="close-outline" size={10} />
+                                        </button>
                                     )}
                                 </div>
 

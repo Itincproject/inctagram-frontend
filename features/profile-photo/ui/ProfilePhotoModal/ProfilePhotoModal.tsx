@@ -91,6 +91,7 @@ export const ProfilePhotoModal = ({ onClose }: ProfilePhotoModalProps) => {
 
             await createUserAvatar(file).unwrap()
             router.push('/profile-settings')
+            onClose()
         } catch (e) {
             if (isFetchBaseQueryError(e)) {
                 const message = getAvatarErrorMessage(e) ?? getCommonErrorMessage(e)
