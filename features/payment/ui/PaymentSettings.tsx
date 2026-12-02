@@ -231,9 +231,10 @@ export const PaymentSettings = () => {
                                     <div className={styles.subscriptionDetail}>
                                         <span className={styles.subscriptionLabel}>Next payment</span>
                                         <span className={styles.subscriptionValue}>
-                                            {formatSubscriptionDate(
-                                                subscription.nextPaymentAt ?? additionalPeriods[0]?.startsAt,
-                                            )}
+                                            {subscription.autoRenewal
+                                                ? formatSubscriptionDate(subscription.nextPaymentAt ?? additionalPeriods[0]?.startsAt)
+                                                : '—'
+                                            }
                                         </span>
                                     </div>
                                 </div>
@@ -278,7 +279,9 @@ export const PaymentSettings = () => {
                                 <div className={styles.subscriptionDetail}>
                                     <span className={styles.subscriptionLabel}>Next payment</span>
                                     <span className={styles.subscriptionValue}>
-                                        {formatSubscriptionDate(subscription.nextPaymentAt)}
+                                                {subscription.autoRenewal
+                                                ? formatSubscriptionDate(subscription.nextPaymentAt)
+                                                : '—'}
                                     </span>
                                 </div>
                             </div>
