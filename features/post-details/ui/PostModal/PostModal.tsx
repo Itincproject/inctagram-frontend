@@ -331,18 +331,10 @@ export const PostModal = ({
                                 </div>
                             </div>
                         </div>
-                        {/* Закрытие основного окна */}
-                        {!isEditing && (
-                            <button
-                                onClick={onCloseAction}
-                                className={s.close_btn}
-                            >
-                                <Icon name="close-outline" />
-                            </button>
-                        )}
-
                     </div>
                 )}
+
+
 
                 {/* Режим редактирования */}
                 {isEditing && isOwner && (
@@ -485,6 +477,16 @@ export const PostModal = ({
                     />
                 )}
             </div>
+
+            {/* Закрытие основного окна */}
+            {!isEditing && (
+                <button
+                    onClick={onCloseAction}
+                    className={s.close_btn}
+                >
+                    <Icon name="close-outline" />
+                </button>
+            )}
 
             {errorMessage && (
                 <Alert
