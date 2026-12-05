@@ -5,6 +5,7 @@ import { Alert } from '@/shared/ui/Alert/Alert'
 import { PostsList } from '@/widgets/PostList'
 import { PostsResponse } from '../model/types'
 import { formatPostDate } from '@/shared/libs/formatPostDate'
+import { Suspense } from "react"
 
 export async function StaticHomeContent() {
     let result: PostsResponse | undefined
@@ -32,7 +33,9 @@ export async function StaticHomeContent() {
             {result && posts && (
                 <>
                     <UserCount totalCount={result.totalUsers} />
-                    <PostsList posts={posts} className={s.posts} />
+                    <Suspense fallback={null}>
+                        <PostsList posts={posts} className={s.posts} />
+                    </Suspense>
                 </>
             )}
 

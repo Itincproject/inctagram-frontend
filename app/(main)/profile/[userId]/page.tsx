@@ -2,9 +2,9 @@ import styles from './page.module.css'
 import { getPostsByUserId } from './api/getPostsByUserId'
 import { getPostById } from './api/getPostById'
 import { Alert } from '@/shared/ui/Alert/Alert'
-import { ProfilePosts } from '@/pages/profile/ui/ProfilePosts/ProfilePosts'
-import { ProfileInfo } from '@/pages/profile/ui/ProfileInfo/ProfileInfo'
-import { ProfileActions } from '@/pages/profile/ui/ProfileActions/ProfileActions'
+import { ProfilePosts } from '@/features/profile/ui/ProfilePosts/ProfilePosts'
+import { ProfileInfo } from '@/features/profile/ui/ProfileInfo/ProfileInfo'
+import { ProfileActions } from '@/features/profile/ui/ProfileActions/ProfileActions'
 import { getUserById } from './api/getUserById'
 import { User } from '@/shared/model/types/userApi.types'
 import { notFound } from 'next/navigation'
@@ -12,6 +12,7 @@ import type {
     GetPostsByUserIdResponse,
     Post,
 } from '@/features/post/api/postApi.types'
+import { Suspense } from 'react'
 
 
 
@@ -92,7 +93,15 @@ const ProfilePage = async ({
     return (
         <div className={styles.userProfile}>
             {userData && <ProfileInfo userProfile={userData} />}
-            {postData && <ProfilePosts initialData={postData} userId={userId} initialPost={initialPost} />}
+            {postData && (
+                <Suspense fallback={null}>
+                    <ProfilePosts
+                        initialData={postData}
+                        userId={userId}
+                        initialPost={initialPost}
+                    />
+                </Suspense>
+            )}
             {postsErrorMessage && <Alert variant="error" message={postsErrorMessage} />}
             {userErrorMessage && <Alert variant="error" message={userErrorMessage} />}
             {!userErrorMessage && <ProfileActions profileId={userId} className={styles.actions} />}
