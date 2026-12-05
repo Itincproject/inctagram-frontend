@@ -24,6 +24,8 @@ import { isFetchBaseQueryError } from '@/shared/libs/isFetchBaseQueryError'
 import { getCommonErrorMessage } from '@/shared/libs/getCommonErrorMessage'
 import { Alert } from '@/shared/ui/Alert/Alert'
 import { MyPayments } from '@/features/payment/ui/MyPayments'
+import { Select } from '@/shared/ui/Select/Select'
+import { countries } from '@/shared/libs/countriesData'
 
 const TABS = [
     { value: 'general', title: 'General information' },
@@ -31,6 +33,20 @@ const TABS = [
     { value: 'account', title: 'Account Management' },
     { value: 'payments', title: 'My payments' },
 ]
+
+const formatDateToISO = (date: Date): string => {
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+
+    return `${year}-${month}-${day}`
+}
+
+const parseISOToDate = (value: string): Date => {
+    const [year, month, day] = value.split('-').map(Number)
+
+    return new Date(year, month - 1, day)
+}
 
 export default function ProfileSettingsPage() {
     const [activeTab, setActiveTab] = useState('general')
@@ -45,6 +61,8 @@ export default function ProfileSettingsPage() {
     const { data: profileData, isLoading: isProfileLoading } = useGetMyProfileQuery()
     const [updateProfile, { isLoading: isUpdating }] = useUpdateMyProfileMutation()
     const [deleteProfilePhoto] = useDeleteUserAvatarMutation()
+
+
 
     const handleDeleteProfilePhoto = async () => {
         try {
@@ -62,7 +80,9 @@ export default function ProfileSettingsPage() {
         handleSubmit,
         control,
         reset,
-        formState: { errors },
+        watch,
+        setValue,
+        formState: { errors, isValid },
     } = useForm<ProfileFormData>({
         resolver: zodResolver(profileSchema),
         defaultValues: {
@@ -70,8 +90,42 @@ export default function ProfileSettingsPage() {
             firstName: '',
             lastName: '',
             aboutMe: '',
+            country: '',
+            city: '',
         },
     })
+
+    const country = watch('country')
+    const city = watch('city')
+
+    const selectedCountry = countries.find(
+        (item) => item.value === country
+    )
+
+    const cityOptions = selectedCountry?.cities.map((city) => ({
+        value: city,
+        label: city,
+    })) ?? []
+
+    const countryOptions = [
+        { value: '', label: '' },
+        ...countries.map(({ value, label }) => ({
+            value,
+            label,
+        })),
+    ]
+
+    const handleCountryChange = (value: string) => {
+        setValue('country', value, {
+            shouldValidate: true,
+            shouldDirty: true,
+        })
+
+        setValue('city', '', {
+            shouldValidate: true,
+            shouldDirty: true,
+        })
+    }
 
     useEffect(() => {
         if (sessionStorage.getItem('pendingStripeCheckoutId')) {
@@ -86,7 +140,7 @@ export default function ProfileSettingsPage() {
                 firstName: profileData.firstName || '',
                 lastName: profileData.lastName || '',
                 aboutMe: profileData.aboutMe || '',
-                dateOfBirth: profileData.birthDate ? new Date(profileData.birthDate) : undefined,
+                dateOfBirth: profileData.birthDate || '',
                 country: profileData.country || '',
                 city: profileData.city || '',
             })
@@ -195,8 +249,12 @@ export default function ProfileSettingsPage() {
                                         <DatePicker
                                             label="Date of birth"
                                             className={styles.fullWidthDatePicker}
-                                            value={field.value}
-                                            onChange={field.onChange}
+                                            value={field.value ? parseISOToDate(field.value) : undefined}
+                                            onChange={(date) => {
+                                                field.onChange(
+                                                    date instanceof Date ? formatDateToISO(date) : ''
+                                                )
+                                            }}
                                             error={
                                                 errors.dateOfBirth ? (
                                                     <>
@@ -216,14 +274,28 @@ export default function ProfileSettingsPage() {
 
                                 <div className={styles.row}>
                                     <div className={styles.halfWidth}>
-                                        <Input
-                                            label="Select your country"
+                                        <Select
+                                            label="Country"
+                                            options={countryOptions}
+                                            value={country}
+                                            onChange={handleCountryChange}
                                             placeholder="Country"
-                                            {...register('country')}
                                         />
                                     </div>
                                     <div className={styles.halfWidth}>
-                                        <Input label="Select your city" placeholder="City" {...register('city')} />
+                                        <Select
+                                            label="City"
+                                            options={cityOptions}
+                                            value={city}
+                                            onChange={(value) =>
+                                                setValue('city', value, {
+                                                    shouldValidate: true,
+                                                    shouldDirty: true,
+                                                })
+                                            }
+                                            placeholder="City"
+                                            disabled={!country}
+                                        />
                                     </div>
                                 </div>
 
@@ -241,7 +313,7 @@ export default function ProfileSettingsPage() {
                             <Button
                                 type="submit"
                                 title={isUpdating ? 'Saving...' : 'Save Changes'}
-                                disabled={isUpdating}
+                                disabled={isUpdating || !isValid}
                             />
                         </div>
                     </form>

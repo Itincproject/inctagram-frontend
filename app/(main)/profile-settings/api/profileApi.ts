@@ -17,7 +17,7 @@ export const profileApi = baseApi.injectEndpoints({
           method: 'PATCH',
           body: {
             ...rest,
-            birthDate: dateOfBirth ? dateOfBirth.toISOString().split('T')[0] : null,
+              birthDate: dateOfBirth || null,
           },
         };
       },
