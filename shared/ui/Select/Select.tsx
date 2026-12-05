@@ -67,10 +67,9 @@ export const Select: FC<SelectProps> = ({
         };
     }, []);
 
-    const selectedOption =
-        options.find(
-            (option) => option.value === value
-        ) ?? null;
+    const selectedOption = value
+        ? options.find((option) => option.value === value) ?? null
+        : null
 
     const highlightedOption =
         options.find(

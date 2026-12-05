@@ -310,6 +310,7 @@
     justify-content: center;
 }
 
+
 .close_btn:hover {
     color: var(--light-900);
 }

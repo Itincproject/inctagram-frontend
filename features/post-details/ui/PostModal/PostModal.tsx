@@ -1,7 +1,7 @@
 
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import { skipToken } from '@reduxjs/toolkit/query'
 
@@ -14,11 +14,7 @@ import { Alert } from '@/shared/ui/Alert/Alert'
 import { Button } from '@/shared/ui/Button/Button'
 import { TextArea } from '@/shared/ui/TextArea/TextArea'
 
-import {
-    useGetPostByIdQuery,
-    useDeletePostMutation,
-    useEditPostMutation,
-} from '@/features/post/api/PostApi'
+import { useDeletePostMutation, useEditPostMutation, useGetPostByIdQuery } from '@/features/post/api/PostApi'
 
 import { useGetUserByIdQuery } from '@/features/user/api/UserApi'
 import { useGetMeQuery } from '@/features/auth/api/authApi'
@@ -335,6 +331,16 @@ export const PostModal = ({
                                 </div>
                             </div>
                         </div>
+                        {/* Закрытие основного окна */}
+                        {!isEditing && (
+                            <button
+                                onClick={onCloseAction}
+                                className={s.close_btn}
+                            >
+                                <Icon name="close-outline" />
+                            </button>
+                        )}
+
                     </div>
                 )}
 
@@ -448,15 +454,6 @@ export const PostModal = ({
                     </div>
                 )}
 
-                {/* Закрытие основного окна */}
-                {!isEditing && (
-                    <button
-                        onClick={onCloseAction}
-                        className={s.close_btn}
-                    >
-                        <Icon name="close-outline" />
-                    </button>
-                )}
 
                 {/* Подтверждение удаления */}
                 {showDeleteModal && isOwner && (
