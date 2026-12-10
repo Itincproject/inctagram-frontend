@@ -3,6 +3,8 @@
 import {useState} from "react";
 import {Select, SelectOption} from "@/shared/ui/Select/Select";
 import styles from "./Header.module.css"
+import { useAppSelector } from '@/app/providers/useAppSelector'
+import { selectIsLoggedIn } from '@/app/providers/app-slice'
 
 const languageOptions: SelectOption[] = [
     {
@@ -18,9 +20,11 @@ const languageOptions: SelectOption[] = [
 ];
 
 export const Header = () => {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
+
     const [language, setLanguage] = useState('en');
 
+    const isLoggedIn = useAppSelector(selectIsLoggedIn)
+    console.log('isLoggedIn:', isLoggedIn)
     return (
         <header className={styles.header}>
             <div className={styles.logo}>
@@ -28,7 +32,7 @@ export const Header = () => {
             </div>
 
             <div className={styles.rightControls}>
-                {isAuthenticated && (
+                {isLoggedIn && (
                     <button
                         type="button"
                         className={styles.notificationButton}
@@ -45,7 +49,7 @@ export const Header = () => {
                     className={styles.languageSelect}
                 />
 
-                {!isAuthenticated && (
+                {!isLoggedIn && (
                     <>
                         <button
                             type="button"

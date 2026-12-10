@@ -10,6 +10,8 @@ import { Sidebar } from '@/widgets/Sidebar/Sidebar'
 
 import { Alert } from '@/shared/ui/Alert/Alert'
 import { useRouter } from 'next/navigation'
+import { useAppDispatch } from '@/app/providers/useAppDispatch'
+import { setIsLoggedInAC } from '@/app/providers/app-slice'
 
 type Props = {
     children: ReactNode
@@ -36,6 +38,16 @@ export const HomeClientLayout = ({ children }: Props) => {
 
         return () => clearInterval(intervalId)
     }, [router])
+
+    const dispatch = useAppDispatch()
+
+    useEffect(() => {
+        if (data) {
+            dispatch(setIsLoggedInAC({ isLoggedIn: true }))
+        } else if (isError) {
+            dispatch(setIsLoggedInAC({ isLoggedIn: false }))
+        }
+    }, [data, isError, dispatch])
 
     return (
         <div className={s.page}>
